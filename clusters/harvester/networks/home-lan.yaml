@@ -1,0 +1,12 @@
+# Home LAN (192.168.0.0/24), untagged on the mgmt cluster network.
+# Only OPNsense's WAN side (192.168.0.101) attaches here.
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: home-lan
+  namespace: default
+  labels:
+    network.harvesterhci.io/clusternetwork: mgmt
+    network.harvesterhci.io/type: UntaggedNetwork
+spec:
+  config: '{"cniVersion":"0.3.1","name":"home-lan","type":"bridge","bridge":"mgmt-br","promiscMode":true,"ipam":{}}'

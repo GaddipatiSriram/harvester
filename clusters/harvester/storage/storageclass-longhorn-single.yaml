@@ -1,0 +1,16 @@
+# Single-replica Longhorn storage class.
+# Harvester's default (harvester-longhorn) keeps 3 replicas, which a single node can't hold:
+# every volume would run degraded. VM disks in this repo name this class explicitly.
+# Not marked default: that would mean editing harvester-longhorn, which Harvester owns.
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: longhorn-single
+provisioner: driver.longhorn.io
+allowVolumeExpansion: true
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+parameters:
+  numberOfReplicas: "1"
+  staleReplicaTimeout: "30"
+  migratable: "true"

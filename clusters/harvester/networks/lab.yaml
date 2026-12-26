@@ -1,0 +1,16 @@
+# Lab network: VLAN 10 on the mgmt cluster network (the server's only cabled port, eno1np0).
+# OPNsense's LAN side is 10.10.1.1; the RKE2 VMs live here.
+# Route mode is manual so Harvester doesn't wait for DHCP before OPNsense exists.
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: lab
+  namespace: default
+  labels:
+    network.harvesterhci.io/clusternetwork: mgmt
+    network.harvesterhci.io/type: L2VlanNetwork
+    network.harvesterhci.io/vlan-id: "10"
+  annotations:
+    network.harvesterhci.io/route: '{"mode":"manual","serverIPAddr":"","cidr":"10.10.1.0/24","gateway":"10.10.1.1"}'
+spec:
+  config: '{"cniVersion":"0.3.1","name":"lab","type":"bridge","bridge":"mgmt-br","promiscMode":true,"vlan":10,"ipam":{}}'

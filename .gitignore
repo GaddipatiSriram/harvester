@@ -1,0 +1,9 @@
+# Credentials never go in this repo
+override.yaml
+*.kubeconfig
+kubeconfig*
+*.key
+*.pem
+*.secret.yaml
+secrets/
+.env
